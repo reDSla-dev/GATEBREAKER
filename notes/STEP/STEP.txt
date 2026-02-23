@@ -1,0 +1,36 @@
+
+
+
+//pega input duh
+pega_input()
+
+if estado != noone
+{
+estado()	
+}
+
+if (estado != estado_cutscene)
+metodo_checar_transicao()
+
+ajusta_escala()
+
+//TELA CHEIA
+//------------------
+if keyboard_check_pressed(vk_f11)
+{
+	var _full = window_get_fullscreen()
+	
+	window_set_fullscreen(!_full)
+	
+}
+//-----------------------
+
+//Arredodando o y
+if chao
+{
+	y = round(y)	
+}
+
+//mascara de colisao fixa
+mask_index = spr_pl_idle
+

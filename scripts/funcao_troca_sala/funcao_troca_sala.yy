@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"funcao_troca_sala",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"funcao_troca_sala",
+  "parent":{
+    "name":"Troca_sala",
+    "path":"folders/Controle/Troca_sala.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_efeito_brilho",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_efeito_brilho",
+  "parent":{
+    "name":"Efeito_brilho",
+    "path":"folders/Funções/Game_feel/Efeito_brilho.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

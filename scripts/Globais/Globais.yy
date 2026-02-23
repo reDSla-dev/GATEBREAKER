@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Globais",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Globais",
+  "parent":{
+    "name":"Controle",
+    "path":"folders/Controle.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

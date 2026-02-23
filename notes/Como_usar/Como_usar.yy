@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"Como_usar",
+  "name":"Como_usar",
+  "parent":{
+    "name":"Troca_sala",
+    "path":"folders/Controle/Troca_sala.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}

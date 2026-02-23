@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"CREATE",
+  "name":"CREATE",
+  "parent":{
+    "name":"Player_sidescrolling_base",
+    "path":"folders/Funções/Player_sidescrolling_base.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}

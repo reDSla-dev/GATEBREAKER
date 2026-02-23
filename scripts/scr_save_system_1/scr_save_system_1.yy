@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_save_system_1",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_save_system_1",
+  "parent":{
+    "name":"Funções",
+    "path":"folders/Funções.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,21 @@
+COMO DEVE ESTAR O ROOM START DO PLAYER!
+
+if (global.spawn_id != -1) 
+{
+    var _id_procurado = global.spawn_id; // Trava o ID numa var local
+    with(obj_spawn_point) {
+        if (meu_id == _id_procurado) {
+            other.x = x;
+            other.y = y;
+        }
+    }
+
+   
+ //VOCE PODE FAZER ALGUMAS PERSONALIZAÇÕES
+ EXEMPLO: if global.spawn_id == céu_05
+			estado = caindo, coisas assim!
+
+// 5. GARANTIA FINAL DE ESTADO
+if (estado == noone) {
+    estado = estado_parado;
+}

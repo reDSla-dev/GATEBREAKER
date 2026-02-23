@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"squash_1",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"squash_1",
+  "parent":{
+    "name":"Squash_and_stretch",
+    "path":"folders/Funções/Game_feel/Squash_and_stretch.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

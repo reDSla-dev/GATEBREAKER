@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"spells_data",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"spells_data",
+  "parent":{
+    "name":"Spells",
+    "path":"folders/Spells.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"STEP",
+  "name":"STEP",
+  "parent":{
+    "name":"Player_sidescrolling_base",
+    "path":"folders/Funções/Player_sidescrolling_base.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}

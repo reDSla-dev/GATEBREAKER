@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Script9",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Script9",
+  "parent":{
+    "name":"Upgrades",
+    "path":"folders/Upgrades.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

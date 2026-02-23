@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_muda_Cor",
+  "name":"sh_muda_Cor",
+  "parent":{
+    "name":"Shader",
+    "path":"folders/Funções/Game_feel/Shader.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

@@ -1,0 +1,6 @@
+CASO USE SQUASH AND STRETCH, utilize isso no draw!
+
+draw_sprite_ext(sprite_index,image_index,x,y,xscale * dir,yscale,0,c_white,image_alpha)
+
+e caso use o efeito brilho, no draw do player tambem desenhe desenha_brilho()
+

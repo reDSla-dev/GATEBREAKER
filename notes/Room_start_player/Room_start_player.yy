@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"Room_start_player",
+  "name":"Room_start_player",
+  "parent":{
+    "name":"Troca_sala",
+    "path":"folders/Controle/Troca_sala.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"2.0",
+}

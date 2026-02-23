@@ -1,0 +1,247 @@
+
+	hspd = 0;		 //vel horizontal
+	vspd = 0;	   	//velocidade vertical
+	max_spd = 2;	//velocidade max
+	accel = .1;		//aceleração
+	fric = .15;		//frenagem
+	right = false;
+	left = false;
+	jump = false;    
+	jump_force = -8; // força do pulo
+	grav = .4; //força da gravidade
+	coyote_timer_max = 10
+	coyote_timer = 0
+
+//VARIAVEIS DE SPRITE
+//=============================//
+	dir = 1;
+	lista_sprites = [sprite padrao (ex:idle)] // lista padrao
+
+	indice_sprite = 0; // qual sprite esta
+
+
+
+//VARIAVEIS DE ESTADO
+vida = 5
+vida_max = 5
+estado = noone; 
+chao = false;
+debug_estado = ""
+debug = false
+global.spawn_id = -1 // começa sem destino
+
+colisoes = [seus objetos colisores];
+
+
+
+//VARIAVEIS DE CUTSCENE
+//================================//
+global.esgoto_primeira_vez = false
+
+
+
+//INICIANDO FUNÇÕES DE SCRIPTS
+inicia_efeito_mola()
+
+
+//FUNÇÃO DE TROCA DE SALA
+metodo_checar_transicao = function()
+{
+  // 4. Checar Gatilho de Transição (Se ela tocou o sensor no fundo do buraco)
+    var _sensor = instance_place(x, y, obj_transicao_gatilho);
+	
+    if (_sensor) 
+	{
+	   realiza_transicao(_sensor);
+    }
+}
+
+//FUNÇÕES DE SPRITES
+//======================//
+troca_sprite = function(_sprite = spr_parede)
+{
+    //Função para quando a sprite trocar
+	//caso o indice esteja no 2 ele volte para 0
+	
+    if (sprite_index != _sprite )
+	{
+	    sprite_index = _sprite
+	    image_index = 0
+	}  
+}
+
+//[/]//
+ ajusta_escala = function ()
+{
+    if (hspd != 0)
+	dir= sign(hspd)
+    
+}
+//[/]//
+acabou_animacao = function (){
+    
+ var _spd = sprite_get_speed(sprite_index) / FPS
+    
+
+	
+        if (image_index + _spd >= image_number)
+ {
+    
+  return true
+      
+ }   
+}
+//[/]//
+//METODO PARA CORRER PELO ARRAY DAS SPRITES
+metodo_transicao_sprite = function()
+{
+	
+	troca_sprite(lista_sprites[indice_sprite]);
+	var qtd = array_length(lista_sprites ) - 1;
+			
+	if acabou_animacao() && indice_sprite < qtd
+		{
+			indice_sprite++	
+		}
+
+}
+//[/]//
+
+pega_input = function()
+{
+	
+	 right = keyboard_check(ord("D"))
+	left = keyboard_check(ord("A"))
+	 jump = keyboard_check(vk_space);
+	
+	
+}
+
+checa_chao = function()
+{
+	if(is_array(colisoes))
+    chao = place_meeting(x , y + 1 ,colisoes)
+}
+
+
+
+troca_estado = function(_estado =  estado_parado, _lista_sprites = lista_sprites[spr_pl_idle_no_combat])
+{
+
+	estado = _estado
+	indice_sprite = 0
+	lista_sprites = _lista_sprites;
+	sprite_index = lista_sprites[indice_sprite]
+	
+}
+
+aplica_velocidade = function()
+{
+
+checa_chao()
+
+ if (right xor left) // se direita diferente de esquerda
+	 {
+		 
+		var target = ( ( right - left ) * max_spd ); // objeto da velocidade é atingir a velocidade maxima baseada na direcao
+		hspd = lerp( hspd , target , accel );
+		
+	 }else {  hspd = lerp (hspd ,0 , fric )} // senao eu começo a parar
+	 
+ 
+ //SISTEMA DE COLISAO HORIZONTAL
+ //------------------//
+ if place_meeting(x + hspd , y , colisoes )
+ {	
+	 var safety = 0;
+	 
+	while (( !place_meeting( x + sign( hspd ), y , colisoes )) && safety < 100) // ele tenta por 100 frames pra nao sr infinito e travar o jogo
+	{
+        x += sign(hspd); 
+		safety++
+	 }
+ hspd = 0;
+ }
+ 
+ 
+x += hspd;
+//-------------------//
+
+//SISTEMA DE COLISAO VERTICAL E PULO
+//---------------------------//
+if (chao) // se encosto no chao
+{
+	
+coyote_timer = coyote_timer_max // tenhgo tempo do coyote timer pra pular
+
+}
+	else // SE SAIO DO CHAO	
+	{
+		
+	coyote_timer-- //o coyote timer começa a diminuir, o tempo pra pular esta acabando!
+	var grav_atual = grav
+		
+		if ((vspd < 0) && !jump) //s eu solto o botao de pular enquanto estou no ar, dobro
+				 {
+					grav_atual = grav * 2	 
+				 }	 
+		//CONTUDO EU MUDO ISSO SE EU JA ESTIVER NO ALTO
+		
+		 if (abs(vspd) < 1.5 )
+		 {
+			 grav_atual = grav * .5
+			
+		 }
+		 vspd += grav_atual
+		 
+	}
+
+
+
+	if (jump && coyote_timer > 0) // SE EU PULO E O COYOTE TA NA JANELA DE TEMPO
+	{
+		vspd = jump_force  // e eu aplico a força do pulo
+		coyote_timer = 0 //nao tem mais coyote
+		
+	}
+
+
+if place_meeting( x , y + vspd , colisoes )
+{
+	var safety = 0
+	while(!place_meeting(x,y + sign(vspd),colisoes) && safety < 100)
+	{
+		y += sign(vspd)	
+		safety++
+	}
+	vspd = 0
+}
+
+	y += vspd
+}
+//------------------------------//
+
+#region CADEIA DE ESTADOS!!!!!!!!!!!!!!!!!!!!!!!!!
+
+//ESTADO PARADO
+//-----------------------------------------------------------//
+estado_parado = function()
+{
+debug_estado = "estado_parado"
+aplica_velocidade()
+metodo_transicao_sprite()
+
+if (right xor left)
+{
+troca_estado(estado_andando,[suas sprites])
+}
+
+if !chao  
+{
+troca_estado(estado_pulo,[suas sprites])	
+}
+
+	
+	
+	
+}

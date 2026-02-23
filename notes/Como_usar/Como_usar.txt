@@ -1,0 +1,21 @@
+Basicamente vamos por partes
+
+1! O PLAYER !!DEVE SER!! PERSISTENTE
+
+
+O OBJETO_TRANSICAO_GATILHO
+
+	Esse é o objeto responsavel pela colisao, ele é quem vai enviar o player para outra room
+	a funcao realiza transicao mexe diretamente com ele e com o o_transition pois o 
+	"sensor_instancia" é nada mais nada menos que uma instancia do obj gatilho
+	
+	DETALHE! AO REALIZAR: realiza_transiçao // O global_spawn_id sera alterado, salvamos isso em global
+	para ao trocar de rooms nao termos chance de perder aonde iremos spawnar
+	
+O OBJ_SPAWN_POINT
+
+ele é o receptor, O Room start do player vai pegar procurar na room alguem com seu id_destino
+comparando com o global_id que foi alterado como dito anteriormente, se houver alguem que bata
+ele teleporta o player pra la quand otrocar a room
+
+(room_id e id_destino sao variaveis de instancia)
